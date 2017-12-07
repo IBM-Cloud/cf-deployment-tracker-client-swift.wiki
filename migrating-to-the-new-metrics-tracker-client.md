@@ -8,11 +8,24 @@
 
 ### Disabling deployment tracking
 Should you decide to not migrate to the new client, please disable deployment tracking:
-
+ * Remove the dependency on `https://github.com/IBM-Bluemix/cf-deployment-tracker-client-swift.git` from `Package.swift`
+ * Remove the initialization and track invocation from your source code
+   ```
+   import CloudFoundryDeploymentTracker
+   ...
+   CloudFoundryDeploymentTracker(repositoryURL: "https://github.com/...git").track()
+   ```
+ * Update the documentation
 ### Migration steps
 To migrate to the new tracking infrastructure:
- * Remove the `cf-java-app-tracker-client-{version}.jar` library from your web application's `WebContent/WEB-INF/lib 
- * Follow the [metrics client for Java setup instructions](https://github.com/IBM/metrics-collector-client-java)
+ * Remove the dependency on `https://github.com/IBM-Bluemix/cf-deployment-tracker-client-swift.git` from `Package.swift`
+ * Remove the initialization and track invocation from your source code
+   ```
+   import CloudFoundryDeploymentTracker
+   ...
+   CloudFoundryDeploymentTracker(repositoryURL: "https://github.com/...git").track()
+   ```
+ * Follow the [metrics client for Swift setup instructions](https://github.com/IBM/metrics-collector-client-swift)
  * Update your Deployment badge URLs and "Deploy to IBM Cloud" button URLs in your `README.md`
    * Deploy your application to IBM Cloud
    * Open https://metrics-tracker.mybluemix.net/stats and log in (access is restricted to IBM employees)
